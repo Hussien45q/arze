@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}{{ item.name if item.name else item.title }} - Arze{% endblock %}
+
+{% block content %}
+  <main>
+    <section class="detail-hero">
+      <img class="detail-hero-img" src="{{ item.image }}" alt="{{ item.name }}" />
+      <div class="detail-hero-overlay"></div>
+      <div class="container-x detail-hero-text">
+        <span class="eyebrow detail-eyebrow">{{ type_ }}</span>
+        <h1>{{ item.name }}</h1>
+        <p class="meta meta-pin">
+          <span>
+            {% if type_ == 'place' %}{{ item.region }}{% else %}{{ item.city }}{% endif %}
+          </span>
+        </p>
+      </div>
+    </section>
+
+    <section class="section bg-beige-50">
+      <div class="container-x">
+        <div class="detail-body">
+          <div class="detail-text">
+            <h2 class="h-display">{{ item.name }}</h2>
+            <p class="spacer-top-sm">{{ item.description }}</p>
+
+            {% if type_ == 'hotel' %}
+              <h3 class="spacer-top-lg">Amenities</h3>
+              <ul class="amenities spacer-top-sm">
+                {% for a in item.amenities.split('|') if a %}
+                  <li>{{ a }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+
+            <div class="detail-actions">
+              <a class="btn btn-primary" href="{{ url_for('map_page') }}">View on map</a>
+              {% set back_endpoint = {'place':'places','restaurant':'food','hotel':'hotels'}.get(type_, 'index') %}
+              <a class="btn btn-secondary" href="{{ url_for(back_endpoint) }}">Back</a>
+            </div>
+          </div>
+
+          <aside class="detail-side">
+            <h4>Quick info</h4>
+            {% if type_ == 'place' %}
+              <div class="row"><span>Region</span><span>{{ item.region }}</span></div>
+              <div class="row"><span>Category</span><span>{{ item.category }}</span></div>
+              <div class="row"><span>Coordinates</span><span>{{ '%.3f'|format(item.lat) }}, {{ '%.3f'|format(item.lng) }}</span></div>
+            {% elif type_ == 'restaurant' %}
+              <div class="row"><span>City</span><span>{{ item.city }}</span></div>
+              <div class="row"><span>Cuisine</span><span>{{ item.cuisine }}</span></div>
+              <div class="row"><span>Rating</span><span>{{ '%.1f'|format(item.rating) }} / 5</span></div>
+              <div class="row"><span>Phone</span><span>{{ item.phone }}</span></div>
+            {% elif type_ == 'hotel' %}
+              <div class="row"><span>City</span><span>{{ item.city }}</span></div>
+              <div class="row"><span>Price range</span><span>{{ item.price_range }}</span></div>
+              <div class="row"><span>Email</span><span>{{ item.email }}</span></div>
+              <div class="row"><span>WhatsApp</span><span>+{{ item.whatsapp }}</span></div>
+            {% endif %}
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+{% endblock %}

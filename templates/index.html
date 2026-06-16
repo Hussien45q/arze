@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% set active = 'home' %}
+
+{% block title %}Arze - Discover the Land of Cedars{% endblock %}
+
+{% block content %}
+  <main>
+    {# ===== Hero ===== #}
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <span class="hero-badge">
+          <span class="js-logo hero-badge-logo"></span>
+          ARZE
+        </span>
+        <h1 class="hero-title">
+          Discover the Land<br />
+          of <span class="accent">Cedars</span>
+        </h1>
+        <p class="hero-sub">
+          From Roman temples and ancient harbors to mountain villages and Mediterranean
+          shores - your premium guide to planning every moment of your Lebanon journey.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="{{ url_for('places') }}" class="btn btn-gold">Explore Places</a>
+          <a href="{{ url_for('hotels') }}" class="btn btn-ghost">Find Hotels</a>
+          <a href="{{ url_for('food')   }}" class="btn btn-ghost">Taste Lebanon</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="num">7,000+</span>
+            <span class="label">years of history</span>
+          </div>
+          <div class="hero-stat">
+            <span class="num">225 km</span>
+            <span class="label">Mediterranean coast</span>
+          </div>
+          <div class="hero-stat">
+            <span class="num">18</span>
+            <span class="label">religious communities</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#featured" class="scroll-cue" id="scroll-cue" aria-label="Scroll down"></a>
+    </section>
+
+    {# ===== Featured Places (server-rendered) ===== #}
+    <section id="featured" class="section bg-beige-50">
+      <div class="container-x">
+        <header class="section-header">
+          <span class="eyebrow">Where to go</span>
+          <h2 class="h-section">Featured Places</h2>
+          <p class="subtitle">A short, opinionated start - three of Lebanon's most unmissable destinations.</p>
+        </header>
+
+        <div class="grid">
+          {% for p in featured %}
+            {% include "partials/place_card.html" %}
+          {% endfor %}
+        </div>
+
+        <div class="center spacer-top-lg">
+          <a class="btn btn-primary" href="{{ url_for('places') }}">See all places</a>
+        </div>
+      </div>
+    </section>
+
+    {# ===== Quick Categories ===== #}
+    <section class="section bg-white">
+      <div class="container-x">
+        <header class="section-header">
+          <span class="eyebrow">Plan your trip</span>
+          <h2 class="h-section">Where Will You Start?</h2>
+          <p class="subtitle">Pick a category and explore curated picks across the country.</p>
+        </header>
+
+        <div class="grid">
+          <a href="{{ url_for('places') }}" class="card">
+            <div class="card-media">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Temple_of_Bacchus%2C_Baalbek%2C_Lebanon_%2849890013476%29.jpg/960px-Temple_of_Bacchus%2C_Baalbek%2C_Lebanon_%2849890013476%29.jpg" alt="Places" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <h3>Places to Visit</h3>
+              <p>Ancient ruins, mountains, beaches, and the cedars.</p>
+            </div>
+          </a>
+          <a href="{{ url_for('food') }}" class="card">
+            <div class="card-media">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Petra_metzes.jpg/960px-Petra_metzes.jpg" alt="Food" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <h3>Food &amp; Restaurants</h3>
+              <p>Mezze, kibbeh, manakish - and where to find them.</p>
+            </div>
+          </a>
+          <a href="{{ url_for('hotels') }}" class="card">
+            <div class="card-media">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Sursock_Palace_in_Achrafieh%2C_Beirut.jpg/960px-Sursock_Palace_in_Achrafieh%2C_Beirut.jpg" alt="Hotels" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <h3>Hotels &amp; Stays</h3>
+              <p>Seafront landmarks, mountain palaces, and boutique villages.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+{% endblock %}

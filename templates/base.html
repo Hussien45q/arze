@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Arze - Discover the Land of Cedars{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}" />
+  {% block head_extra %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+  {# ===== Navbar ===== #}
+  <header class="navbar {% block nav_class %}{% endblock %}">
+    <div class="container-x nav-inner">
+      <a href="{{ url_for('index') }}" class="nav-brand">
+        <span class="js-logo nav-brand-logo"></span>
+        <span class="logo-text">Arze</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="{{ url_for('index')   }}" class="{% if active == 'home'    %}active{% endif %}">Home</a></li>
+        <li><a href="{{ url_for('places')  }}" class="{% if active == 'places'  %}active{% endif %}">Places</a></li>
+        <li><a href="{{ url_for('food')    }}" class="{% if active == 'food'    %}active{% endif %}">Food</a></li>
+        <li><a href="{{ url_for('hotels')  }}" class="{% if active == 'hotels'  %}active{% endif %}">Hotels</a></li>
+        <li><a href="{{ url_for('culture') }}" class="{% if active == 'culture' %}active{% endif %}">Culture</a></li>
+        <li><a href="{{ url_for('events')  }}" class="{% if active == 'events'  %}active{% endif %}">Events</a></li>
+        <li><a href="{{ url_for('map_page')}}" class="{% if active == 'map'     %}active{% endif %}">Map</a></li>
+        <li><a href="{{ url_for('reviews') }}" class="{% if active == 'reviews' %}active{% endif %}">Reviews</a></li>
+      </ul>
+
+      {% if current_user.is_authenticated %}
+        <div class="nav-account">
+          <a href="{{ url_for('account') }}" class="nav-cta">
+            {{ current_user.fullname.split(' ')[0] }}
+          </a>
+          <form action="{{ url_for('logout') }}" method="post" class="nav-logout-form">
+            <button type="submit" class="nav-cta nav-cta-ghost">Logout</button>
+          </form>
+        </div>
+      {% else %}
+        <a href="{{ url_for('login') }}" class="nav-cta">Login</a>
+      {% endif %}
+
+      <button class="burger" id="burger" aria-label="Toggle menu"></button>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu">
+      <div class="container-x">
+        <ul>
+          <li><a href="{{ url_for('index')   }}">Home</a></li>
+          <li><a href="{{ url_for('places')  }}">Places</a></li>
+          <li><a href="{{ url_for('food')    }}">Food</a></li>
+          <li><a href="{{ url_for('hotels')  }}">Hotels</a></li>
+          <li><a href="{{ url_for('culture') }}">Culture</a></li>
+          <li><a href="{{ url_for('events')  }}">Events</a></li>
+          <li><a href="{{ url_for('map_page')}}">Map</a></li>
+          <li><a href="{{ url_for('reviews') }}">Reviews</a></li>
+          {% if current_user.is_authenticated %}
+            <li><a href="{{ url_for('account') }}">Account</a></li>
+            {% if current_user.is_admin %}
+              <li><a href="{{ url_for('admin_dashboard') }}">Admin</a></li>
+            {% endif %}
+            <li>
+              <form action="{{ url_for('logout') }}" method="post" class="mobile-logout">
+                <button class="nav-cta" type="submit">Logout</button>
+              </form>
+            </li>
+          {% else %}
+            <li><a class="nav-cta" href="{{ url_for('login') }}">Login / Signup</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  {# ===== Flash messages (floating toast, top-right) ===== #}
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% if msgs %}
+      <div class="flash-stack" aria-live="polite">
+        {% for category, message in msgs %}
+          <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {# ===== Page content ===== #}
+  {% block content %}{% endblock %}
+
+  {# ===== Footer ===== #}
+  <footer class="footer">
+    <div class="container-x footer-inner">
+      <div class="footer-brand">
+        <a href="{{ url_for('index') }}" class="nav-brand">
+          <span class="js-logo nav-brand-logo"></span>
+          <span class="logo-text">Arze</span>
+        </a>
+        <p>Your premium guide to Lebanon - places, food, culture, hotels, and tips for an unforgettable trip.</p>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="{{ url_for('places')  }}">Places</a></li>
+          <li><a href="{{ url_for('food')    }}">Food</a></li>
+          <li><a href="{{ url_for('hotels')  }}">Hotels</a></li>
+          <li><a href="{{ url_for('map_page')}}">Map</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>About</h5>
+        <ul>
+          <li><a href="{{ url_for('culture') }}">Culture</a></li>
+          <li><a href="{{ url_for('events')  }}">Events</a></li>
+          <li><a href="{{ url_for('reviews') }}">Reviews</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Account</h5>
+        <ul>
+          {% if current_user.is_authenticated %}
+            <li><a href="{{ url_for('account') }}">My account</a></li>
+            <li><a href="{{ url_for('favorites_page') }}">My favorites</a></li>
+          {% else %}
+            <li><a href="{{ url_for('login')  }}">Login</a></li>
+            <li><a href="{{ url_for('signup') }}">Signup</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+    <div class="container-x footer-bottom">
+      <span>&copy; {{ current_year }} Arze - Discover the Land of Cedars.</span>
+      <span>Made with love for Lebanon.</span>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

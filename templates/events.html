@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% set active = 'events' %}
+
+{% block title %}Events &amp; Dates - Arze{% endblock %}
+
+{% block content %}
+  <main>
+    <section class="page-header bg-anjar">
+      <span class="eyebrow">When to come</span>
+      <h1>Events &amp; Dates</h1>
+      <p>Plan your trip around Lebanon's biggest festivals, finest weather, and most magical seasons.</p>
+    </section>
+
+    <section class="section bg-beige-100">
+      <div class="container-x">
+        <ul class="timeline">
+          {% for e in events %}
+            <li class="timeline-item {% if loop.index0 % 2 == 0 %}left{% else %}right{% endif %}">
+              <div class="timeline-card">
+                {% set chip_class = {
+                    'Festival':'chip-festival',
+                    'Season':'chip-season',
+                    'National':'chip-national',
+                    'Holiday':'chip-holiday'
+                  } %}
+                <span class="chip {{ chip_class.get(e.category, 'chip-holiday') }}">{{ e.category }}</span>
+                <p class="when">{{ e.when }}</p>
+                <h3>{{ e.title }}</h3>
+                <p>{{ e.description }}</p>
+              </div>
+              <div class="timeline-dot">
+                <span class="dot"></span>
+                <span class="num">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+  </main>
+{% endblock %}

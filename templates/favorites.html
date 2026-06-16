@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}My favorites - Arze{% endblock %}
+
+{% block content %}
+  <main>
+    <section class="page-header bg-cedars">
+      <span class="eyebrow">Your collection</span>
+      <h1>My Favorites</h1>
+      <p>Places you've saved for your next trip to Lebanon.</p>
+    </section>
+
+    <section class="section bg-beige-50">
+      <div class="container-x">
+        <div class="grid">
+          {% for p in items %}
+            {% include "partials/place_card.html" %}
+          {% else %}
+            <p class="muted center grid-empty">
+              You haven't saved any places yet. Browse
+              <a href="{{ url_for('places') }}">Places</a> and tap the heart on any card.
+            </p>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  </main>
+{% endblock %}

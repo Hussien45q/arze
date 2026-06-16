@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% set active = 'hotels' %}
+
+{% block title %}Hotels &amp; Stays - Arze{% endblock %}
+
+{% block content %}
+  <main>
+    <section class="page-header bg-jounieh">
+      <span class="eyebrow">Where to sleep</span>
+      <h1>Hotels &amp; Stays</h1>
+      <p>A handpicked mix of seafront landmarks, mountain palaces, and charming boutique villages.</p>
+    </section>
+
+    <section class="section bg-beige-50">
+      <div class="container-x">
+        <div class="grid">
+          {% for h in hotels %}
+            <article class="card">
+              <div class="card-media">
+                <img src="{{ h.image }}" alt="{{ h.name }}" loading="lazy" />
+                <span class="chip chip-top-right chip-strong">{{ h.price_range }}</span>
+              </div>
+              <div class="card-body">
+                <h3>{{ h.name }}</h3>
+                <span class="meta meta-pin"><span>{{ h.city }}</span></span>
+                <p>{{ h.description }}</p>
+                <ul class="amenities">
+                  {% for a in h.amenities.split('|') if a %}
+                    <li>{{ a }}</li>
+                  {% endfor %}
+                </ul>
+                <div class="card-actions">
+                  <a class="btn btn-primary btn-sm"
+                     href="mailto:{{ h.email }}?subject=Booking request - {{ h.name }}">
+                    Request Booking
+                  </a>
+                  <a class="btn btn-secondary btn-sm"
+                     href="https://wa.me/{{ h.whatsapp }}"
+                     target="_blank" rel="noreferrer">
+                    WhatsApp
+                  </a>
+                </div>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  </main>
+{% endblock %}

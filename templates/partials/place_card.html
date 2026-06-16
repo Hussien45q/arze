@@ -1,0 +1,27 @@
+{# Place card — expects variable `p` (a Place row) and uses `fav_ids` from base context. #}
+<article class="card">
+  <div class="card-media">
+    <img src="{{ p.image }}" alt="{{ p.name }}" loading="lazy" />
+    <span class="chip chip-uppercase chip-top-left">{{ p.category }}</span>
+
+    {% if current_user.is_authenticated %}
+      <form action="{{ url_for('toggle_favorite', place_id=p.id) }}" method="post" class="heart-form">
+        <button class="heart-btn chip-top-right {% if p.id in fav_ids %}active{% endif %}"
+                type="submit"
+                aria-label="{% if p.id in fav_ids %}Remove from favorites{% else %}Add to favorites{% endif %}">
+          {% if p.id in fav_ids %}&#9829;{% else %}&#9825;{% endif %}
+        </button>
+      </form>
+    {% else %}
+      <a class="heart-btn chip-top-right" href="{{ url_for('login') }}" title="Sign in to save favorites">&#9825;</a>
+    {% endif %}
+  </div>
+  <div class="card-body">
+    <h3>{{ p.name }}</h3>
+    <span class="meta meta-pin"><span>{{ p.region }}</span></span>
+    <p>{{ p.description }}</p>
+    <div class="card-actions">
+      <a class="btn btn-secondary btn-sm" href="{{ url_for('details', type_='place', item_id=p.id) }}">View details</a>
+    </div>
+  </div>
+</article>

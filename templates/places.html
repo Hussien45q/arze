@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% set active = 'places' %}
+
+{% block title %}Places to Visit - Arze{% endblock %}
+
+{% block content %}
+  <main>
+    <section class="page-header bg-cedars">
+      <span class="eyebrow">Where to go</span>
+      <h1>Places to Visit</h1>
+      <p>From Roman temples to mountain cedars - the must-see destinations of Lebanon.</p>
+    </section>
+
+    <section class="section bg-beige-50">
+      <div class="container-x">
+        <div class="filters">
+          {% for c in categories %}
+            <a class="filter-btn {% if active_category == c.id %}active{% endif %}"
+               href="{{ url_for('places', category=c.id) }}">{{ c.label }}</a>
+          {% endfor %}
+        </div>
+
+        <div class="grid">
+          {% for p in items %}
+            {% include "partials/place_card.html" %}
+          {% else %}
+            <p class="muted center grid-empty">No places match this filter yet.</p>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  </main>
+{% endblock %}

@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% set active = 'reviews' %}
+
+{% block title %}Reviews - Arze{% endblock %}
+
+{% block content %}
+  <main>
+    <section class="page-header bg-beirut">
+      <span class="eyebrow">Travelers' voices</span>
+      <h1>Reviews</h1>
+      <p>Read what other visitors have loved, and share your own experience to help future travelers.</p>
+    </section>
+
+    <section class="section bg-beige-50">
+      <div class="container-x">
+        <div class="reviews-grid">
+
+          {# ===== Review form ===== #}
+          <form class="review-form-card" action="{{ url_for('reviews') }}" method="post">
+            <h3 class="review-form-title">Leave a review</h3>
+            <p class="muted review-form-sub">
+              Share your honest experience - your review will appear on the right.
+            </p>
+
+            {% if not current_user.is_authenticated %}
+              <p class="form-message form-message-info">
+                Please <a href="{{ url_for('login') }}">sign in</a> first to leave a review.
+              </p>
+            {% endif %}
+
+            <div class="form-group spacer-top-md">
+              <label for="review-target">Place or restaurant</label>
+              <select class="input" id="review-target" name="target" required {% if not current_user.is_authenticated %}disabled{% endif %}>
+                <option value="">- Pick one -</option>
+                {% for group_name, names in target_groups %}
+                  <optgroup label="{{ group_name }}">
+                    {% for n in names %}
+                      <option value="{{ n }}">{{ n }}</option>
+                    {% endfor %}
+                  </optgroup>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="review-rating">Your rating</label>
+              <select class="input" id="review-rating" name="rating" required {% if not current_user.is_authenticated %}disabled{% endif %}>
+                <option value="">- Pick a rating -</option>
+                <option value="5">5 - Excellent</option>
+                <option value="4">4 - Very good</option>
+                <option value="3">3 - Good</option>
+                <option value="2">2 - Fair</option>
+                <option value="1">1 - Poor</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="review-comment">Comment</label>
+              <textarea class="input" id="review-comment" name="comment" rows="4"
+                placeholder="What did you love? Any tips for fellow travelers?"
+                required minlength="10"
+                {% if not current_user.is_authenticated %}disabled{% endif %}></textarea>
+            </div>
+
+            <button class="btn btn-primary btn-block" type="submit"
+                    {% if not current_user.is_authenticated %}disabled{% endif %}>
+              Submit review
+            </button>
+          </form>
+
+          {# ===== Review list ===== #}
+          <div class="review-list">
+            {% for r in reviews %}
+              <article class="review-card">
+                <div class="head">
+                  <div>
+                    <h4>{{ r.name }}</h4>
+                    <p class="who">on <span class="target">{{ r.target }}</span> &middot; {{ r.date }}</p>
+                  </div>
+                  <span class="rating">
+                    {% for i in range(1, 6) %}
+                      {% if i <= r.rating %}&#9733;{% else %}&#9734;{% endif %}
+                    {% endfor %}
+                  </span>
+                </div>
+                <blockquote>&ldquo;{{ r.comment }}&rdquo;</blockquote>
+              </article>
+            {% else %}
+              <p class="muted">No reviews yet. Be the first to share your experience.</p>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}My account - Arze{% endblock %}
+
+{% block nav_class %}scrolled{% endblock %}
+
+{% block content %}
+  <main class="page-top-padded">
+    <section class="section">
+      <div class="container-x">
+        <div class="auth-card">
+          <div class="auth-header">
+            <span class="js-logo auth-logo"></span>
+            <h2>Update your account</h2>
+            <p>Change your name, email, or password.</p>
+            {% if current_user.is_admin %}
+              <p class="auth-sub-note">Signed in as administrator.</p>
+            {% endif %}
+          </div>
+
+          <form class="auth-body" action="{{ url_for('account') }}" method="post">
+            <div class="form-group">
+              <label for="account-name">Full name</label>
+              <input class="input" type="text" id="account-name" name="fullname"
+                     value="{{ current_user.fullname }}"
+                     required minlength="3" autocomplete="name" />
+            </div>
+
+            <div class="form-group">
+              <label for="account-email">Email</label>
+              <input class="input" type="email" id="account-email" name="email"
+                     value="{{ current_user.email }}"
+                     required autocomplete="email" />
+            </div>
+
+            <p class="muted account-section-title">
+              Leave the password fields blank if you don't want to change it.
+            </p>
+
+            <div class="form-group">
+              <label for="account-password">New password</label>
+              <div class="password-wrap">
+                <input class="input" type="password" id="account-password" name="password"
+                       placeholder="At least 6 characters"
+                       minlength="6" autocomplete="new-password" />
+                <button type="button" class="show-password-btn"
+                        data-toggle-password="account-password">Show</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="account-confirm">Confirm new password</label>
+              <div class="password-wrap">
+                <input class="input" type="password" id="account-confirm" name="confirm"
+                       placeholder="Repeat new password"
+                       minlength="6" autocomplete="new-password" />
+                <button type="button" class="show-password-btn"
+                        data-toggle-password="account-confirm">Show</button>
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-block" type="submit">Save changes</button>
+
+            <p class="form-link">
+              <a href="{{ url_for('favorites_page') }}">View my favorites</a>
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+{% endblock %}

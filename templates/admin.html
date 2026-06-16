@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - Arze{% endblock %}
+
+{% block nav_class %}scrolled{% endblock %}
+
+{% block content %}
+  <div class="admin-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">Arze Admin</div>
+      <ul>
+        <li><a href="#dashboard"   class="sidebar-link active" data-target="dashboard">Dashboard</a></li>
+        <li><a href="#places"      class="sidebar-link" data-target="places-section">Places</a></li>
+        <li><a href="#restaurants" class="sidebar-link" data-target="restaurants-section">Restaurants</a></li>
+        <li><a href="#hotels"      class="sidebar-link" data-target="hotels-section">Hotels</a></li>
+        <li><a href="#events"      class="sidebar-link" data-target="events-section">Events</a></li>
+      </ul>
+    </aside>
+
+    <main class="admin-main">
+
+      {# ===== Dashboard ===== #}
+      <section id="dashboard" class="admin-section active">
+        <span class="eyebrow">Overview</span>
+        <h1>Dashboard</h1>
+        <p class="muted">Overview of all content on Arze.</p>
+
+        <div class="stat-cards">
+          <div class="stat-card"><div class="num">{{ counts.places }}</div><div class="label">Places</div></div>
+          <div class="stat-card"><div class="num">{{ counts.restaurants }}</div><div class="label">Restaurants</div></div>
+          <div class="stat-card"><div class="num">{{ counts.hotels }}</div><div class="label">Hotels</div></div>
+          <div class="stat-card"><div class="num">{{ counts.events }}</div><div class="label">Events</div></div>
+        </div>
+
+        <div class="panel">
+          <h2>Welcome, {{ current_user.fullname }}</h2>
+          <p class="muted">
+            Use the sidebar to switch between content types. Each table lets you
+            add, edit, or delete an item.
+          </p>
+        </div>
+      </section>
+
+      {# ===== Places ===== #}
+      <section id="places-section" class="admin-section">
+        <span class="eyebrow">Manage</span>
+        <h1>Places</h1>
+        <p class="muted">Add, edit or delete places to visit.</p>
+        <div class="admin-toolbar">
+          <a class="btn btn-primary btn-sm" href="{{ url_for('admin_new', type_='places') }}">+ Add place</a>
+        </div>
+
+        <div class="panel">
+          <h2>All places</h2>
+          <table class="admin-table">
+            <thead>
+              <tr><th>#</th><th>Name</th><th>Region</th><th>Category</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+              {% for p in places %}
+                <tr>
+                  <td>{{ loop.index }}</td>
+                  <td>{{ p.name }}</td>
+                  <td>{{ p.region }}</td>
+                  <td>{{ p.category }}</td>
+                  <td class="actions">
+                    <a class="btn btn-secondary btn-sm" href="{{ url_for('admin_edit', type_='places', item_id=p.id) }}">Edit</a>
+                    <form action="{{ url_for('admin_delete', type_='places', item_id=p.id) }}" method="post" class="inline-form">
+                      <button class="btn btn-danger btn-sm" type="submit" data-confirm="Delete &quot;{{ p.name }}&quot;? This cannot be undone.">Delete</button>
+                    </form>
+                  </td>
+                </tr>
+              {% else %}
+                <tr><td colspan="5" class="muted">No places yet.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {# ===== Restaurants ===== #}
+      <section id="restaurants-section" class="admin-section">
+        <span class="eyebrow">Manage</span>
+        <h1>Restaurants</h1>
+        <p class="muted">Add, edit or delete restaurants.</p>
+        <div class="admin-toolbar">
+          <a class="btn btn-primary btn-sm" href="{{ url_for('admin_new', type_='restaurants') }}">+ Add restaurant</a>
+        </div>
+
+        <div class="panel">
+          <h2>All restaurants</h2>
+          <table class="admin-table">
+            <thead>
+              <tr><th>#</th><th>Name</th><th>City</th><th>Cuisine</th><th>Rating</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+              {% for r in restaurants %}
+                <tr>
+                  <td>{{ loop.index }}</td>
+                  <td>{{ r.name }}</td>
+                  <td>{{ r.city }}</td>
+                  <td>{{ r.cuisine }}</td>
+                  <td>{{ '%.1f'|format(r.rating) }}</td>
+                  <td class="actions">
+                    <a class="btn btn-secondary btn-sm" href="{{ url_for('admin_edit', type_='restaurants', item_id=r.id) }}">Edit</a>
+                    <form action="{{ url_for('admin_delete', type_='restaurants', item_id=r.id) }}" method="post" class="inline-form">
+                      <button class="btn btn-danger btn-sm" type="submit" data-confirm="Delete &quot;{{ r.name }}&quot;? This cannot be undone.">Delete</button>
+                    </form>
+                  </td>
+                </tr>
+              {% else %}
+                <tr><td colspan="6" class="muted">No restaurants yet.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {# ===== Hotels ===== #}
+      <section id="hotels-section" class="admin-section">
+        <span class="eyebrow">Manage</span>
+        <h1>Hotels</h1>
+        <p class="muted">Add, edit or delete hotels.</p>
+        <div class="admin-toolbar">
+          <a class="btn btn-primary btn-sm" href="{{ url_for('admin_new', type_='hotels') }}">+ Add hotel</a>
+        </div>
+
+        <div class="panel">
+          <h2>All hotels</h2>
+          <table class="admin-table">
+            <thead>
+              <tr><th>#</th><th>Name</th><th>City</th><th>Price</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+              {% for h in hotels %}
+                <tr>
+                  <td>{{ loop.index }}</td>
+                  <td>{{ h.name }}</td>
+                  <td>{{ h.city }}</td>
+                  <td>{{ h.price_range }}</td>
+                  <td class="actions">
+                    <a class="btn btn-secondary btn-sm" href="{{ url_for('admin_edit', type_='hotels', item_id=h.id) }}">Edit</a>
+                    <form action="{{ url_for('admin_delete', type_='hotels', item_id=h.id) }}" method="post" class="inline-form">
+                      <button class="btn btn-danger btn-sm" type="submit" data-confirm="Delete &quot;{{ h.name }}&quot;? This cannot be undone.">Delete</button>
+                    </form>
+                  </td>
+                </tr>
+              {% else %}
+                <tr><td colspan="5" class="muted">No hotels yet.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {# ===== Events ===== #}
+      <section id="events-section" class="admin-section">
+        <span class="eyebrow">Manage</span>
+        <h1>Events</h1>
+        <p class="muted">Add, edit or delete events.</p>
+        <div class="admin-toolbar">
+          <a class="btn btn-primary btn-sm" href="{{ url_for('admin_new', type_='events') }}">+ Add event</a>
+        </div>
+
+        <div class="panel">
+          <h2>All events</h2>
+          <table class="admin-table">
+            <thead>
+              <tr><th>#</th><th>Title</th><th>When</th><th>Category</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+              {% for e in events %}
+                <tr>
+                  <td>{{ loop.index }}</td>
+                  <td>{{ e.title }}</td>
+                  <td>{{ e.when }}</td>
+                  <td>{{ e.category }}</td>
+                  <td class="actions">
+                    <a class="btn btn-secondary btn-sm" href="{{ url_for('admin_edit', type_='events', item_id=e.id) }}">Edit</a>
+                    <form action="{{ url_for('admin_delete', type_='events', item_id=e.id) }}" method="post" class="inline-form">
+                      <button class="btn btn-danger btn-sm" type="submit" data-confirm="Delete &quot;{{ e.title }}&quot;? This cannot be undone.">Delete</button>
+                    </form>
+                  </td>
+                </tr>
+              {% else %}
+                <tr><td colspan="5" class="muted">No events yet.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+{% endblock %}

@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% set active = 'food' %}
+
+{% block title %}Food &amp; Restaurants - Arze{% endblock %}
+
+{% block content %}
+  <main>
+    <section class="page-header bg-mezze">
+      <span class="eyebrow">Taste Lebanon</span>
+      <h1>Food &amp; Restaurants</h1>
+      <p>Lebanese cuisine is generous, herbaceous, and deeply social - start with the classics, then book a table.</p>
+    </section>
+
+    <section class="section bg-white">
+      <div class="container-x">
+        <header class="section-header">
+          <span class="eyebrow">The classics</span>
+          <h2 class="h-display">Traditional Dishes</h2>
+          <p class="subtitle">A starter kit of plates you'll see on every Lebanese table.</p>
+        </header>
+
+        <div class="grid">
+          {% for d in dishes %}
+            <article class="card">
+              <div class="card-media">
+                <img src="{{ d.image }}" alt="{{ d.name }}" loading="lazy" />
+              </div>
+              <div class="card-body">
+                <h3>{{ d.name }}</h3>
+                <p>{{ d.description }}</p>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="section bg-beige-100">
+      <div class="container-x">
+        <header class="section-header">
+          <span class="eyebrow">Where to eat</span>
+          <h2 class="h-display">Recommended Restaurants</h2>
+          <p class="subtitle">A short list loved by locals and travelers alike.</p>
+        </header>
+
+        <div class="grid">
+          {% for r in restaurants %}
+            <article class="card">
+              <div class="card-media">
+                <img src="{{ r.image }}" alt="{{ r.name }}" loading="lazy" />
+                <span class="chip chip-top-left">{{ r.cuisine }}</span>
+              </div>
+              <div class="card-body">
+                <div class="card-title-row">
+                  <h3>{{ r.name }}</h3>
+                  <span class="rating">
+                    {% for i in range(1, 6) %}
+                      {% if i <= r.rating|round(0, 'common')|int %}&#9733;{% else %}&#9734;{% endif %}
+                    {% endfor %}
+                    <span class="num">{{ '%.1f'|format(r.rating) }}</span>
+                  </span>
+                </div>
+                <span class="meta meta-pin"><span>{{ r.city }}</span></span>
+                <p>{{ r.description }}</p>
+                <div class="card-actions">
+                  <a class="btn btn-secondary btn-sm" href="tel:{{ r.phone|replace(' ', '') }}">Contact</a>
+                  <a class="btn btn-primary btn-sm" href="{{ url_for('details', type_='restaurant', item_id=r.id) }}">Details</a>
+                </div>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  </main>
+{% endblock %}

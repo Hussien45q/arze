@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% set active = 'culture' %}
+
+{% block title %}Culture - Arze{% endblock %}
+
+{% block content %}
+  <main>
+    <section class="page-header bg-dabke">
+      <span class="eyebrow">Know before you go</span>
+      <h1>Lebanese Culture</h1>
+      <p>A short primer on the threads that tie together life across Lebanon's mountains, coasts, and valleys.</p>
+    </section>
+
+    <section class="section bg-white">
+      <div class="container-x">
+        {% for c in rows %}
+          <div class="culture-row {% if loop.index0 % 2 == 1 %}reverse{% endif %}">
+            <div class="culture-img">
+              <img src="{{ c.image }}" alt="{{ c.title }}" loading="lazy" />
+            </div>
+            <div class="culture-text">
+              <span class="eyebrow">0{{ loop.index }}</span>
+              <h3>{{ c.title }}</h3>
+              <p>{{ c.body }}</p>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+{% endblock %}

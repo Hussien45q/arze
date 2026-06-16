@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% set active = 'map' %}
+
+{% block title %}Map - Arze{% endblock %}
+
+{% block content %}
+  <main>
+    <section class="page-header bg-cedars">
+      <span class="eyebrow">Find your way</span>
+      <h1>Explore the Map</h1>
+      <p>Every place, hotel, and restaurant on a simple map of Lebanon. Pick a category below.</p>
+    </section>
+
+    <section class="section bg-beige-50">
+      <div class="container-x">
+
+        {# Filter chips — done with plain server-rendered lists below #}
+        <div class="filters spacer-bottom-md">
+          <button class="filter-btn map-filter-btn active" data-filter="all" type="button">All</button>
+          <button class="filter-btn map-filter-btn" data-filter="place" type="button">Places</button>
+          <button class="filter-btn map-filter-btn" data-filter="hotel" type="button">Hotels</button>
+          <button class="filter-btn map-filter-btn" data-filter="restaurant" type="button">Restaurants</button>
+        </div>
+
+        <div class="map-list-grid">
+          <div class="map-list">
+            {# All items: data-type lets simple JS show/hide on filter click #}
+            {% for p in places %}
+              <article class="map-item" data-type="place">
+                <span class="chip chip-place">Place</span>
+                <h3>{{ p.name }}</h3>
+                <p class="info-meta">{{ p.region }} - {{ p.category }}</p>
+                <p>{{ p.description }}</p>
+                <p class="map-coords">{{ '%.3f'|format(p.lat) }}, {{ '%.3f'|format(p.lng) }}</p>
+              </article>
+            {% endfor %}
+            {% for h in hotels %}
+              <article class="map-item" data-type="hotel">
+                <span class="chip chip-hotel">Hotel</span>
+                <h3>{{ h.name }}</h3>
+                <p class="info-meta">{{ h.city }} - {{ h.price_range }}</p>
+                <p>{{ h.description }}</p>
+                <p class="map-coords">{{ '%.3f'|format(h.lat) }}, {{ '%.3f'|format(h.lng) }}</p>
+              </article>
+            {% endfor %}
+            {% for r in restaurants %}
+              <article class="map-item" data-type="restaurant">
+                <span class="chip chip-restaurant">Restaurant</span>
+                <h3>{{ r.name }}</h3>
+                <p class="info-meta">{{ r.city }} - {{ r.cuisine }}</p>
+                <p>{{ r.description }}</p>
+                <p class="map-coords">{{ '%.3f'|format(r.lat) }}, {{ '%.3f'|format(r.lng) }}</p>
+              </article>
+            {% endfor %}
+          </div>
+
+          <aside class="map-info">
+            <h3>Legend</h3>
+            <div class="map-legend">
+              <span><span class="legend-dot legend-place"></span>Place</span>
+              <span><span class="legend-dot legend-restaurant"></span>Restaurant</span>
+              <span><span class="legend-dot legend-hotel"></span>Hotel</span>
+            </div>
+            <p class="muted spacer-top-sm">
+              Use the filter chips above to show only one category. Each card lists the
+              latitude and longitude so you can drop the coordinates into your favorite
+              map app.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+{% endblock %}
